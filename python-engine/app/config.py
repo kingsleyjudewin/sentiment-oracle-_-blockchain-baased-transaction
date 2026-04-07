@@ -4,6 +4,8 @@ config.py — Centralized Control Layer
 All tunable system parameters for the Sentiment Oracle pipeline.
 """
 
+import os
+
 # ─── NLP Model ──────────────────────────────────────────────
 MODEL_NAME = "distilbert-base-uncased-finetuned-sst-2-english"
 
@@ -25,7 +27,7 @@ MIN_POST_WORD_COUNT = 5
 
 # ─── Multi-Source Ingestion ──────────────────────────────
 SUBREDDITS = ["cryptocurrency", "bitcoin", "ethtrader", "defi"]
-INGESTION_MODE = "hybrid"                # "mock" | "rss" | "twitter" | "hybrid"
+INGESTION_MODE = os.getenv("INGESTION_MODE", "hybrid")  # "mock" | "rss" | "twitter" | "hybrid"
 RSS_FETCH_INTERVAL = 30                 # seconds between RSS fetches
 TWITTER_SAMPLE_SIZE = 50                # posts sampled per cycle from Sentiment140
 DEDUP_WINDOW_SIZE = 500                 # rolling cross-cycle dedup hash window
